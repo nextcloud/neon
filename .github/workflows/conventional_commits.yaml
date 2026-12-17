@@ -13,7 +13,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install dart
-        uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260 # v1
+        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
         with:
           sdk: 3.7
       - name: Install commitlint_cli
