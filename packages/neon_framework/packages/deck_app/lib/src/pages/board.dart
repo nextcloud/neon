@@ -108,6 +108,32 @@ class _DeckBoardPageState extends State<DeckBoardPage> {
                     tooltip: DeckLocalizations.of(context).stackCreate,
                     icon: const Icon(Icons.playlist_add),
                   ),
+                  if (stacks.isNotEmpty)
+                    Builder(
+                      builder: (context) => PopupMenuButton<_StackAction>(
+                        onSelected: (action) async => _onStackAction(
+                          stacks[DefaultTabController.of(context).index.clamp(0, stacks.length - 1)],
+                          action,
+                        ),
+                        itemBuilder: (context) {
+                          final stack = stacks[DefaultTabController.of(context).index.clamp(0, stacks.length - 1)];
+                          return [
+                            PopupMenuItem(
+                              value: _StackAction.toggleDone,
+                              child: Text(
+                                stack.isDoneColumn
+                                    ? DeckLocalizations.of(context).stackUnsetDone
+                                    : DeckLocalizations.of(context).stackSetDone,
+                              ),
+                            ),
+                            PopupMenuItem(
+                              value: _StackAction.delete,
+                              child: Text(DeckLocalizations.of(context).stackDelete),
+                            ),
+                          ];
+                        },
+                      ),
+                    ),
                 ],
                 bottom: stacks.isEmpty
                     ? null
@@ -172,53 +198,27 @@ class _DeckBoardPageState extends State<DeckBoardPage> {
     final cards = (stack.cards ?? BuiltList<deck.Card>()).where((card) => !card.archived).toList()
       ..sort((a, b) => a.order.compareTo(b.order));
 
-    return Column(
-      children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: PopupMenuButton<_StackAction>(
-            onSelected: (action) async => _onStackAction(stack, action),
-            itemBuilder: (context) => [
-              PopupMenuItem(
-                value: _StackAction.toggleDone,
-                child: Text(
-                  stack.isDoneColumn
-                      ? DeckLocalizations.of(context).stackUnsetDone
-                      : DeckLocalizations.of(context).stackSetDone,
-                ),
-              ),
-              PopupMenuItem(
-                value: _StackAction.delete,
-                child: Text(DeckLocalizations.of(context).stackDelete),
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: NeonListView(
-            scrollKey: 'deck-stack-${stack.id}',
-            isLoading: stacksResult.isLoading,
-            error: stacksResult.error,
-            onRefresh: widget.bloc.refresh,
-            itemCount: cards.isEmpty ? 1 : cards.length,
-            itemBuilder: (context, index) => cards.isEmpty
-                ? ListTile(title: Text(DeckLocalizations.of(context).stackEmpty))
-                : DeckCardTile(
-                    card: cards[index],
-                    onTap: () async {
-                      await Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (context) => DeckCardPage(
-                            bloc: widget.bloc,
-                            cardId: cards[index].id,
-                          ),
-                        ),
-                      );
-                    },
+    return NeonListView(
+      scrollKey: 'deck-stack-${stack.id}',
+      isLoading: stacksResult.isLoading,
+      error: stacksResult.error,
+      onRefresh: widget.bloc.refresh,
+      itemCount: cards.isEmpty ? 1 : cards.length,
+      itemBuilder: (context, index) => cards.isEmpty
+          ? ListTile(title: Text(DeckLocalizations.of(context).stackEmpty))
+          : DeckCardTile(
+              card: cards[index],
+              onTap: () async {
+                await Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (context) => DeckCardPage(
+                      bloc: widget.bloc,
+                      cardId: cards[index].id,
+                    ),
                   ),
-          ),
-        ),
-      ],
+                );
+              },
+            ),
     );
   }
 }

@@ -60,13 +60,7 @@ class DeckCardTile extends StatelessWidget {
                   spacing: 4,
                   runSpacing: 4,
                   children: [
-                    for (final label in labels)
-                      Chip(
-                        label: Text(label.title),
-                        backgroundColor: deckColor(label.color),
-                        visualDensity: VisualDensity.compact,
-                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
+                    for (final label in labels) deckLabelChip(label, compact: true),
                   ],
                 ),
               ],

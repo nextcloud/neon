@@ -214,11 +214,7 @@ class _DeckCardPageState extends State<DeckCardPage> {
                     spacing: 4,
                     runSpacing: 4,
                     children: [
-                      for (final label in card.labels!)
-                        Chip(
-                          label: Text(label.title),
-                          backgroundColor: deckColor(label.color),
-                        ),
+                      for (final label in card.labels!) deckLabelChip(label),
                     ],
                   ),
                   const SizedBox(height: 16),
