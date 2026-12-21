@@ -1,0 +1,43 @@
+{
+  "@@locale": "en",
+  "general": "General",
+  "boards": "Boards",
+  "boardCreate": "Create board",
+  "boardArchived": "Archived",
+  "boardShowArchived": "Show archived boards",
+  "stackCreate": "Add list",
+  "stackEmpty": "No cards",
+  "stacksEmpty": "This board has no lists",
+  "stackDelete": "Delete list",
+  "stackDeleteConfirm": "Delete the list '{name}' and its cards?",
+  "@stackDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stackSetDone": "Mark as done list",
+  "stackUnsetDone": "Unmark as done list",
+  "cardCreate": "Add card",
+  "cardTitle": "Card title",
+  "cardDescription": "Description",
+  "cardDescriptionEmpty": "No description",
+  "cardEdit": "Edit",
+  "cardSave": "Save",
+  "cardDueDate": "Due date",
+  "cardDueDateNone": "No due date",
+  "cardDueDateClear": "Remove due date",
+  "cardMarkDone": "Mark as done",
+  "cardMarkNotDone": "Mark as not done",
+  "cardMove": "Move to list",
+  "cardArchive": "Archive card",
+  "cardUnarchive": "Unarchive card",
+  "cardLabels": "Labels",
+  "cardAssignees": "Assigned to",
+  "cardOverdue": "Overdue",
+  "optionsBoardsSortProperty": "How to sort boards",
+  "optionsBoardsSortPropertyAlphabetical": "Alphabetical",
+  "optionsBoardsSortPropertyLastModified": "Last modified",
+  "optionsBoardsSortOrder": "Sort order of boards"
+}

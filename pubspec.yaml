@@ -13,6 +13,7 @@ workspace:
   - packages/neon_framework/example
   - packages/neon_framework/packages/account_repository
   - packages/neon_framework/packages/dashboard_app
+  - packages/neon_framework/packages/deck_app
   - packages/neon_framework/packages/files_app
   - packages/neon_framework/packages/neon_http_client
   - packages/neon_framework/packages/neon_rich_text
@@ -32,3 +33,11 @@ dependencies:
 
 dev_dependencies:
   melos: 6.0.0
+
+# The Deck client is not released yet: https://github.com/provokateurin/nextcloud.dart (Deck support).
+# Remove once a nextcloud release includes it.
+dependency_overrides:
+  nextcloud:
+    git:
+      url: https://github.com/JamesonRGrieve/nextcloud.dart.git
+      ref: feat/deck

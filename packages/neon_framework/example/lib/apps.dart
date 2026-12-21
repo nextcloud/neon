@@ -1,5 +1,6 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:dashboard_app/dashboard_app.dart';
+import 'package:deck_app/deck_app.dart';
 import 'package:files_app/files_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:neon_framework/models.dart';
@@ -11,6 +12,7 @@ import 'package:talk_app/talk_app.dart';
 /// The collection of clients enabled for the Neon app.
 final BuiltSet<AppImplementation> appImplementations = BuiltSet({
   DashboardApp(),
+  if (kDebugMode) DeckApp(),
   FilesApp(),
   NewsApp(),
   NotesApp(),

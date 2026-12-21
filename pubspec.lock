@@ -1064,12 +1064,13 @@ packages:
     source: hosted
     version: "1.0.0"
   nextcloud:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: nextcloud
-      sha256: "2d1c03d14f5e0bd1fe4f2d17d8d49f8a67113563740c334ee753a945e162bec5"
-      url: "https://pub.dev"
-    source: hosted
+      path: "."
+      ref: "feat/deck"
+      resolved-ref: "806a5f0fb438220bcec8f16c3094ca8f02141044"
+      url: "https://github.com/JamesonRGrieve/nextcloud.dart.git"
+    source: git
     version: "9.0.0"
   node_preamble:
     dependency: transitive

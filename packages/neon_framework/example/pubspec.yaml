@@ -11,6 +11,8 @@ dependencies:
   built_collection: ^5.0.0
   dashboard_app:
     path: ../packages/dashboard_app
+  deck_app:
+    path: ../packages/deck_app
   files_app:
     path: ../packages/files_app
   flutter:
