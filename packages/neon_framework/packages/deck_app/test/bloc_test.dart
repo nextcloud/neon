@@ -4,87 +4,12 @@ import 'package:built_collection/built_collection.dart';
 import 'package:deck_app/src/blocs/board.dart';
 import 'package:deck_app/src/blocs/deck.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart';
 import 'package:neon_framework/blocs.dart';
 import 'package:neon_framework/models.dart';
 import 'package:neon_framework/testing.dart';
 import 'package:nextcloud/deck.dart' as deck;
 
-Response ocs(Object? data) => Response(
-      json.encode({
-        'ocs': {
-          'meta': {'status': 'ok', 'statuscode': 200},
-          'data': data,
-        },
-      }),
-      200,
-      headers: {'content-type': 'application/json'},
-    );
-
-Map<String, dynamic> boardJson(int id, String title) => {
-      'id': id,
-      'title': title,
-      'owner': 'admin',
-      'teamId': null,
-      'color': '0082c9',
-      'archived': false,
-      'labels': <dynamic>[],
-      'acl': <dynamic>[],
-      'permissions': {
-        'PERMISSION_READ': true,
-        'PERMISSION_EDIT': true,
-        'PERMISSION_MANAGE': true,
-        'PERMISSION_SHARE': true,
-      },
-      'users': <dynamic>[],
-      'stacks': <dynamic>[],
-      'activeSessions': <dynamic>[],
-      'deletedAt': 0,
-      'lastModified': 0,
-      'shareToken': null,
-      'externalId': null,
-      'settings': <dynamic>[],
-      'ETag': '',
-    };
-
-Map<String, dynamic> cardJson(int id, int stackId, int order, {String? done, String? duedate}) => {
-      'id': id,
-      'title': 'Card $id',
-      'description': '',
-      'color': null,
-      'stackId': stackId,
-      'type': 'plain',
-      'lastModified': 0,
-      'lastEditor': null,
-      'createdAt': 0,
-      'labels': <dynamic>[],
-      'assignedUsers': <dynamic>[],
-      'attachments': <dynamic>[],
-      'attachmentCount': 0,
-      'owner': {'primaryKey': 'admin', 'uid': 'admin', 'displayname': 'admin', 'type': 0},
-      'order': order,
-      'archived': false,
-      'done': done,
-      'duedate': duedate,
-      'startdate': null,
-      'deletedAt': 0,
-      'commentsUnread': 0,
-      'commentsCount': 0,
-      'dependentCards': <dynamic>[],
-      'ETag': '',
-    };
-
-Map<String, dynamic> stackJson(int id, int order, List<Map<String, dynamic>> cards) => {
-      'id': id,
-      'title': 'Stack $id',
-      'boardId': 1,
-      'deletedAt': 0,
-      'lastModified': 0,
-      'cards': cards,
-      'order': order,
-      'isDoneColumn': false,
-      'ETag': '',
-    };
+import 'testing.dart';
 
 void main() {
   late Account account;
